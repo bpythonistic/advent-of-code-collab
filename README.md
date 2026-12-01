@@ -52,11 +52,11 @@ advent-of-code-collab/
 ├── README.md
 ├── puzzles/            # See next section for details
 ├── starter_templates/
-│   ├── python/         # Example Pixi manifest (pixi.toml) for Python dev
-│   ├── rust/           # Example Pixi manifest (pixi.toml) for Rust dev
-│   ├── cpp/            # Example Pixi manifest (pixi.toml) for C++ dev
-│   ├── golang/         # Example Pixi manifest (pixi.toml) for Go dev
-│   └── typescript/     # Example Pixi manifest (pixi.toml) for TypeScript dev
+│   ├── python/         # Example Pixi manifest for Python dev
+│   ├── rust/           # Example Pixi manifest for Rust dev
+│   ├── cpp/            # Example Pixi manifest for C++ dev
+│   ├── golang/         # Example Pixi manifest for Go dev
+│   └── typescript/     # Example Pixi manifest for TypeScript dev
 ```
 
 _(You are welcome to use any other programming language supported by Pixi)_
