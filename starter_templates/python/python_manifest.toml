@@ -1,0 +1,34 @@
+[workspace]
+authors = ["<github username>"]
+channels = ['conda-forge']
+name = "advent-of-code-collab"
+platforms = ['win-64', 'linux-64']
+version = "0.1.0"
+
+[tasks.new-files]
+args = ["parent_dir", "src_ext"]
+cmd = """
+mkdir -p {{ parent_dir }}
+echo > {{ parent_dir }}/solution.{{ src_ext }}
+echo > {{ parent_dir }}/test_solution.{{ src_ext }}
+echo > {{ parent_dir }}/input.txt
+"""
+outputs = [
+    "{{ parent_dir }}/solution.{{ src_ext }}",
+    "{{ parent_dir }}/test_solution.{{ src_ext }}",
+    "{{ parent_dir }}/input.txt",
+]
+
+[tasks.new-solution]
+args = ["year", "day"]
+cmd = "echo 'AoC solution folder and empty files have been generated for {{ year }}-day{{ day }}.'"
+description = "Create folders for a new AoC solution. Usage: pixi run new-solution YYYY DD"
+depends-on = [{ task = "new-files", args = ["puzzles/y{{ year }}/day{{ day }}", "py"] }]
+
+[tasks.solve-puzzle]
+args = ["year", "day", { arg = "part", default = "1", choices = ["1", "2"] }]
+cmd = "cd $PIXI_WORKSPACE_ROOT/puzzles/y{{ year }}/day{{ day }} && python solution.py {{ part }}"
+description = "Run specific puzzle to get an answer to try."
+
+[dependencies]
+python = "3.14.*"
