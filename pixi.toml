@@ -31,4 +31,4 @@ cmd = "cd $PIXI_WORKSPACE_ROOT/puzzles/y{{ year }}/day{{ day }} && python soluti
 description = "Run specific puzzle to get an answer to try."
 
 [dependencies]
-python = "3.14.*"
+python = "3.15.*"
